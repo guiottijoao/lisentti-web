@@ -1,0 +1,23 @@
+.qty {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 120px;
+  height: 52px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.qty button {
+  width: 36px;
+  height: 100%;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.qty--s {
+  width: 90px;
+  height: 33px;
+}

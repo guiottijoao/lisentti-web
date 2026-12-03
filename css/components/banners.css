@@ -1,0 +1,82 @@
+.hero,
+.phero {
+  position: relative;
+  overflow: hidden;
+  background: #222;
+}
+
+.hero { height: 720px; }
+
+.phero { height: 360px; }
+
+.phero--tall { height: 600px; }
+
+.hero img,
+.phero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero::after,
+.phero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.hero__c {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+
+.hero__eyebrow {
+  font: 400 18px var(--serif);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e8dcc4;
+}
+
+.phero > div {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: #fff;
+  gap: 8px;
+}
+
+.phero p {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.phero h1 { font: 400 56px/1.1 var(--serif); }
+
+@media (max-width: 767px) {
+  .hero { height: 392px; }
+
+  .hero__eyebrow { font-size: 15px; }
+
+  .hero .btn { min-width: 142px; }
+
+  .phero { height: 160px; }
+
+  .phero--tall { height: 224px; }
+
+  .phero h1 { font-size: 30px; }
+
+  .phero p { font-size: 11px; }
+}

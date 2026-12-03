@@ -1,0 +1,136 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+
+.grid--4 { row-gap: 64px; }
+
+.card__img {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  background: var(--beige);
+}
+
+.card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card__quick {
+  position: absolute;
+  inset: auto 0 0;
+  height: 38px;
+  background: rgba(17, 17, 17, 0.88);
+  color: #fff;
+  font: 600 11px var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: translateY(100%);
+  transition: transform 0.25s;
+}
+
+.card__img:hover .card__quick,
+.card__quick:focus-visible { transform: none; }
+
+.card__txt {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.card__txt h3 {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.card__txt p {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.card__txt strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.heart {
+  display: none;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #fff;
+  place-items: center;
+  z-index: 2;
+}
+
+.heart .i {
+  width: 16px;
+  height: 16px;
+}
+
+.heart[aria-pressed="true"] .i { fill: currentColor; }
+
+@media (max-width: 1023px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 767px) {
+  .grid,
+  .grid--4 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 14px;
+  }
+
+  .grid--scroll {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 16px;
+    margin-right: -16px;
+    padding-right: 16px;
+    scrollbar-width: none;
+  }
+
+  .grid--scroll::-webkit-scrollbar { display: none; }
+
+  .grid--scroll .card {
+    flex: 0 0 168px;
+    scroll-snap-align: start;
+  }
+
+  .card__img {
+    aspect-ratio: 4/5;
+    border-radius: 8px;
+  }
+
+  .card__quick { display: none; }
+
+  .heart { display: grid; }
+
+  .card__txt {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 0;
+    margin-top: 10px;
+  }
+
+  .card__txt > div { display: contents; }
+
+  .card__txt h3 {
+    grid-column: 1/-1;
+    font-size: 14px;
+  }
+
+  .card__txt p { font-size: 12px; }
+
+  .card__txt.m-only { display: grid !important; }
+}

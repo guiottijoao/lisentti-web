@@ -1,0 +1,38 @@
+.msg {
+  flex-basis: 100%;
+  font-size: 12px;
+  margin-top: 10px;
+  min-height: 0;
+}
+
+.msg.err { color: #b3261e; }
+
+.msg.ok { color: var(--green); }
+
+input:not([type="checkbox"]):not([type="radio"]) {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--field);
+  background: #fff;
+  font-size: 13px;
+  border-radius: 0;
+}
+
+input::placeholder {
+  color: #9a968e;
+  font-size: 12px;
+}
+
+.fld.full { grid-column: 1/-1; }
+
+.fld { margin-bottom: 18px; }
+
+.fld label:not(.sr) {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
